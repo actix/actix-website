@@ -58,7 +58,7 @@ const highlights = [
       <>
         Over{" "}
         <a href="https://crates.io/crates/actix-web" target="_blank" rel="noopener noreferrer">
-          80 million downloads
+          {Math.floor(activity.downloads / 1_000_000)} million downloads
         </a>{" "}
         and counting.
       </>

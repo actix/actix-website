@@ -13,6 +13,6 @@ test:
 fmt:
     oxfmt
 
-# Update the saved GitHub stars and latest Actix Web release.
+# Update the saved stars, crate downloads, and latest Actix Web release.
 update-project-activity:
     node scripts/update-project-activity.mjs
