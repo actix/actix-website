@@ -54,8 +54,10 @@ jobs:
           if [ -z "$pr" ]; then
             previous=$(git show "HEAD:$snapshot")
             should_open=$(jq --argjson previous "$previous" '
-              (.stars - $previous.stars) as $delta
-              | .release.tag != $previous.release.tag or $delta > 100 or $delta < -100
+              (.stars - $previous.stars) as $star_delta
+              | .release.tag != $previous.release.tag
+                or $star_delta > 100 or $star_delta < -100
+                or (.downloads - $previous.downloads >= 100000)
             ' "$snapshot")
             if [ "$should_open" = false ]; then
               exit 0
