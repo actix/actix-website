@@ -73,11 +73,11 @@ jobs:
 
           if [ -z "$pr" ]; then
             cat > "$RUNNER_TEMP/activity-pr.md" <<'EOF'
-          Update the homepage's static GitHub star count and latest stable Actix Web release.
+          Update the homepage's GitHub star count, crates.io download count, and latest stable Actix Web release.
 
           The update script validates all responses before replacing the snapshot. Netlify deploys the updated data after merge. No browser requests to GitHub are required.
 
-          Validation: fetched and validated the GitHub data; checked the snapshot format.
+          Fetched and validated the GitHub and crates.io data and checked the snapshot format.
           EOF
             gh pr create --base main --head "$branch" --title 'chore: update project activity' --body-file "$RUNNER_TEMP/activity-pr.md"
           fi

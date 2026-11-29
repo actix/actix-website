@@ -42,7 +42,29 @@ async function latestWebRelease() {
   throw new Error("No stable Actix Web release found");
 }
 
-const [repo, release] = await Promise.all([github(""), latestWebRelease()]);
+async function crateDownloads() {
+  const response = await fetch("https://crates.io/api/v1/crates/actix-web", {
+    headers: { "User-Agent": "actix-website (https://github.com/actix/actix-website)" },
+    signal: AbortSignal.timeout(30_000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`crates.io actix-web: ${response.status}`);
+  }
+
+  const { crate } = await response.json();
+  if (!Number.isSafeInteger(crate?.downloads) || crate.downloads < 0) {
+    throw new Error("crates.io returned an invalid download count");
+  }
+
+  return crate.downloads;
+}
+
+const [repo, release, downloads] = await Promise.all([
+  github(""),
+  latestWebRelease(),
+  crateDownloads(),
+]);
 
 if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) {
   throw new Error("GitHub returned an invalid star count");
@@ -50,6 +72,7 @@ if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) {
 
 const snapshot = {
   stars: repo.stargazers_count,
+  downloads,
   release: {
     tag: release.tag_name,
     date: date(release.published_at),
