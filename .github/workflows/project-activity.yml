@@ -44,21 +44,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/data/project-activity.json; then
+          snapshot=src/data/project-activity.json
+          if git diff --quiet -- "$snapshot"; then
             exit 0
           fi
 
           branch=chore/project-activity
+          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[].number')
+          if [ -z "$pr" ]; then
+            previous=$(git show "HEAD:$snapshot")
+            should_open=$(jq --argjson previous "$previous" '
+              (.stars - $previous.stars) as $delta
+              | .release.tag != $previous.release.tag or $delta > 100 or $delta < -100
+            ' "$snapshot")
+            if [ "$should_open" = false ]; then
+              exit 0
+            fi
+          fi
+
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           gh auth setup-git
           git fetch origin "$branch" || true
           git switch -C "$branch"
-          git add src/data/project-activity.json
+          git add "$snapshot"
           git commit -m 'chore: update project activity'
           git push --force-with-lease origin "$branch"
 
-          if [ -z "$(gh pr list --head "$branch" --base main --state open --json number --jq '.[].number')" ]; then
+          if [ -z "$pr" ]; then
             cat > "$RUNNER_TEMP/activity-pr.md" <<'EOF'
           Update the homepage's static GitHub star count and latest stable Actix Web release.
 
