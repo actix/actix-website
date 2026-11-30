@@ -128,7 +128,7 @@ Be careful when using blocking synchronization primitives like `Mutex` or `RwLoc
 [httprequest]: https://docs.rs/actix-web/4/actix_web/struct.HttpRequest.html
 [stringexample]: https://docs.rs/actix-web/4/actix_web/trait.FromRequest.html#impl-FromRequest-for-String
 [bytes]: https://docs.rs/actix-web/4/actix_web/web/struct.Bytes.html
-[bytesexample]: https://docs.rs/actix-web/4/actix_web/trait.FromRequest.html#impl-FromRequest-5
+[bytesexample]: https://docs.rs/actix-web/4/actix_web/trait.FromRequest.html#impl-FromRequest-for-Bytes
 [payload]: https://docs.rs/actix-web/4/actix_web/web/struct.Payload.html
 [payloadexample]: https://docs.rs/actix-web/4/actix_web/web/struct.Payload.html
 [docsrs_match_info]: https://docs.rs/actix-web/latest/actix_web/struct.HttpRequest.html#method.match_info
