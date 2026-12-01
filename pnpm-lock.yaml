@@ -206,8 +206,8 @@ importers:
         specifier: ^2.3.9
         version: 2.3.9
       lunr-languages:
-        specifier: ^1.23.0
-        version: 1.23.0
+        specifier: ^1.24.0
+        version: 1.24.0
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
@@ -4389,8 +4389,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lunr-languages@1.23.0:
-    resolution: {integrity: sha512-Jl6uyBwwSBs6j9B06aTbTtgL8mE4M+m7y9qhySuq8k0mBEoR5qGG+rWQ7ZPmy4wxg9YRY5GTqmpkJA8EF5Okeg==}
+  lunr-languages@1.24.0:
+    resolution: {integrity: sha512-8Eqin9QVaFzC2IMhYmZWlIn3bwPx9DDrpAoYhcr0JnP5NP1Ih3Sli4tso1Dcc1vTmKnXGxnTzi8NxJLASNu/fQ==}
 
   lunr@2.3.9:
     resolution: {integrity: sha512-zTU3DaZaF3Rt9rhN3uBMGQD3dD2/vFQqnvZCDv4dl5iOzq2IZQqTxu90r4E5J+nP70J3ilqVCrbho2eWaeW8Ow==}
@@ -10781,7 +10781,7 @@ snapshots:
       hast-util-to-text: 2.0.1
       hogan.js: 3.0.2
       lunr: 2.3.9
-      lunr-languages: 1.23.0
+      lunr-languages: 1.24.0
       mark.js: 8.11.1
       minimatch: 3.1.5
       react: 19.3.1
@@ -11790,7 +11790,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lunr-languages@1.23.0: {}
+  lunr-languages@1.24.0: {}
 
   lunr@2.3.9: {}
 
