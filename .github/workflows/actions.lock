@@ -6,14 +6,14 @@ workflows:
     '.github/workflows/examples.yml':
         - 'actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32'
+        - 'taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
     '.github/workflows/lint.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1'
     '.github/workflows/project-activity.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
-        - 'taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32'
+        - 'taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
     '.github/workflows/website.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
@@ -45,9 +45,9 @@ dependencies:
         commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
         owner_id: 580492
         repo_id: 298565987
-    'taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32':
-        ref: 'v2.88.0'
-        commit: 'sha1-86f7a0ffb25f40114606501a311ebcfaf882ea32'
+    'taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83':
+        ref: 'v2.90.11'
+        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
         owner_id: 43724913
         repo_id: 442947557
     'zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1':
