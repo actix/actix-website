@@ -12,11 +12,11 @@ workflows:
         - 'zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b'
     '.github/workflows/project-activity.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e'
+        - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
         - 'taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32'
     '.github/workflows/website.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e'
+        - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
 dependencies:
     'actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f':
         ref: 'v2.0.0'
@@ -35,9 +35,9 @@ dependencies:
         commit: 'sha1-24c54180a607b1449ed407dd24f251e4e9147c8d'
         owner_id: 9919
         repo_id: 259445878
-    'pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e':
-        ref: 'v3.1.2'
-        commit: 'sha1-fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e'
+    'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1':
+        ref: 'v3.2.0'
+        commit: 'sha1-731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
         owner_id: 21320719
         repo_id: 1235693694
     'swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6':
