@@ -57,7 +57,7 @@ jobs:
               (.stars - $previous.stars) as $star_delta
               | .release.tag != $previous.release.tag
                 or $star_delta > 100 or $star_delta < -100
-                or (.downloads - $previous.downloads >= 100000)
+                or ((.downloads / 1000000 | floor) > ($previous.downloads / 1000000 | floor))
             ' "$snapshot")
             if [ "$should_open" = false ]; then
               exit 0
