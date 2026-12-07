@@ -23,12 +23,12 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           node-version-file: ".tool-versions"
 
       - name: Install just
-        uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: just
 
@@ -57,7 +57,7 @@ jobs:
               (.stars - $previous.stars) as $star_delta
               | .release.tag != $previous.release.tag
                 or $star_delta > 100 or $star_delta < -100
-                or (.downloads - $previous.downloads >= 100000)
+                or ((.downloads / 1000000 | floor) > ($previous.downloads / 1000000 | floor))
             ' "$snapshot")
             if [ "$should_open" = false ]; then
               exit 0
