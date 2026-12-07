@@ -28,13 +28,6 @@ The rest of the homepage and all other pages use English content.
 - **graceful shutdown:** apagado ordenado.
 - **middleware, crate, and runtime API identifiers:** Keep official spellings. Explain them in Spanish when needed.
 
-## Validation Commands
-
-Run these commands from the repository root at the corresponding steps in the shared update workflow:
-
-- **Check translation structure:** `pnpm run i18n:check`.
-- **Check the production build:** `pnpm run i18n:check-build`.
-
 ## Search and Routing
 
 Local search uses `docusaurus-lunr-search` and keeps its English interface.

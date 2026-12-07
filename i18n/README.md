@@ -1,7 +1,7 @@
 # Translations
 
 English is the source language. Each translation has its own `i18n/<locale>/` directory.
-Read that directory's `README.md` for its scope, terminology, and validation commands.
+Read that directory's `README.md` for its scope and terminology.
 
 ## File Structure
 
@@ -41,15 +41,12 @@ Use relative Markdown links within the same section.
 Replace `<locale>` in commands with the locale directory name.
 
 1. Read the locale's guide and update the translation when its English source changes. Check technical meaning against the source.
-2. Run `pnpm run write-translations --locale <locale>` after adding React messages or navigation labels. Translate new messages. Remove generated catalog files for sections that remain in English.
+2. Run `just i18n-write <locale>` after adding React messages or navigation labels. This writes message IDs and default text into the locale's catalogs. Translate new messages. Remove generated catalog files for sections that remain in English.
 3. Preview with `just preview <locale>`. The development server runs one locale at a time. Test search against a production build.
-4. Run `pnpm run test:i18n`, the locale's translation check, `pnpm run build`, and the locale's build check.
+4. Run the validation commands below from the repository root.
 
-The translation check validates existing translated files and message catalogs.
-It reports empty translations, missing or obsolete message keys, changed placeholders,
-changed route fields, and translated files whose source no longer exists.
-Pages and catalogs without translations use English content and do not need copies.
-To add a translation, copy and translate its source. To stop maintaining one, remove its file.
+## Validation Commands
 
-The check recreates `i18n/en/` for extraction;
-that generated directory is ignored by Git.
+1. `just i18n-test` runs the automated tests for the translation checker, language-switcher URLs, and sitemap URL matching. The checker tests use temporary sample files.
+2. `just i18n-check` checks the repository's translated files against the English sources. It recreates the Git-ignored English catalogs in `i18n/en/` and reports empty translations, missing or obsolete keys, changed placeholders or route fields, and translated files whose source was removed. Entire pages and catalogs can use the English fallback.
+3. `pnpm run build` generates the production site for all configured locales. Then run `just i18n-check-build` to check the generated routes, links, anchors, metadata, edit links, fallback content, and search indexes. Run the build again after editing the site so this check reads current output.
