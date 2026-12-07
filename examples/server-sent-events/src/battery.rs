@@ -1,5 +1,5 @@
+use actix_sse as sse;
 use actix_web::{Responder, rt};
-use actix_web_lab::sse;
 use tokio::sync::mpsc;
 
 // <battery>
