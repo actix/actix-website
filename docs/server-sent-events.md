@@ -11,7 +11,7 @@ import CodeBlock from "@site/src/components/code_block";
 
 Server-sent events (SSE) let a server send updates to a client over a long-lived HTTP response. Use SSE for notifications, progress updates, or live feeds. Communication is one-way: the server sends events to the client. For two-way communication, see [WebSockets](websockets.md).
 
-Actix Web supports SSE through the [`sse` module][sse] in the `actix-web-lab` crate. Its [`Sse`][responder] responder sets the `text/event-stream` content type and formats events for the client.
+Actix Web supports SSE through the [`actix-sse`][sse] crate. Its [`Sse`][responder] responder sets the `text/event-stream` content type and formats events for the client.
 
 ## Send Events
 
@@ -51,8 +51,8 @@ events.addEventListener("chat_msg", (event) => {
 
 The browser reconnects automatically if the connection closes. Call `events.close()` when updates are no longer needed. Event IDs let the browser send a `Last-Event-ID` header when it reconnects; your application must handle that ID if it needs to replay missed events.
 
-[sse]: https://docs.rs/actix-web-lab/latest/actix_web_lab/sse/index.html
-[responder]: https://docs.rs/actix-web-lab/latest/actix_web_lab/sse/struct.Sse.html
-[data]: https://docs.rs/actix-web-lab/latest/actix_web_lab/sse/struct.Data.html
+[sse]: https://docs.rs/actix-sse/latest/actix_sse/index.html
+[responder]: https://docs.rs/actix-sse/latest/actix_sse/struct.Sse.html
+[data]: https://docs.rs/actix-sse/latest/actix_sse/struct.Data.html
 [example]: https://github.com/actix/examples/tree/master/server-sent-events
 [eventsource]: https://developer.mozilla.org/en-US/docs/Web/API/EventSource

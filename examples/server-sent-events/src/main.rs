@@ -3,8 +3,8 @@ pub mod battery;
 // <server-sent-events>
 use std::time::Duration;
 
+use actix_sse as sse;
 use actix_web::{App, HttpServer, Responder, rt, web};
-use actix_web_lab::sse;
 use tokio::sync::mpsc;
 
 async fn events() -> impl Responder {

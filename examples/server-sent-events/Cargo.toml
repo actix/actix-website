@@ -6,7 +6,7 @@ edition.workspace = true
 
 # <dependencies>
 [dependencies]
+actix-sse = "0.3"
 actix-web = "4"
-actix-web-lab = "0.30"
 tokio = { version = "1", features = ["sync"] }
 # </dependencies>
