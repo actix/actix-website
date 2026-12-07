@@ -12,7 +12,7 @@ const config: Config = {
   baseUrl: "/",
   trailingSlash: false,
   onBrokenLinks: "throw",
-  favicon: "img/logo.png",
+  favicon: "img/favicon.png",
   organizationName: "actix", // Usually your GitHub org/user name.
   projectName: "actix-web", // Usually your repo name.
   // https://docusaurus.io/docs/api/themes/@docusaurus/theme-mermaid
