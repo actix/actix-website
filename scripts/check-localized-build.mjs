@@ -128,8 +128,8 @@ const spanishSitemap = fs.readFileSync(path.join(buildDirectory, "es/sitemap.xml
 
 assert.ok(hasSitemapUrl(spanishSitemap, "https://actix.rs/es/docs/"));
 assert.ok(spanishHome.includes("Actix Web es un framework web"));
-assert.ok(spanishHome.includes("Primeros Pasos"));
-assert.ok(spanishHome.includes("Pausar Animación"));
+assert.ok(spanishHome.includes("Primeros pasos"));
+assert.ok(spanishHome.includes("Pausar la animación"));
 assert.ok(spanishHome.includes("Strong Type Safety"));
 assert.ok(spanishHome.includes("Powerful Extractors"));
 assert.ok(spanishHome.includes("Copy command:"));

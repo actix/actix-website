@@ -8,11 +8,11 @@
     "description": "The label for category 'Introduction' in sidebar 'docs'"
   },
   "sidebar.docs.category.Basics": {
-    "message": "Conceptos Básicos",
+    "message": "Conceptos básicos",
     "description": "The label for category 'Basics' in sidebar 'docs'"
   },
   "sidebar.docs.category.Advanced": {
-    "message": "Temas Avanzados",
+    "message": "Temas avanzados",
     "description": "The label for category 'Advanced' in sidebar 'docs'"
   },
   "sidebar.docs.category.Protocols": {
@@ -28,7 +28,7 @@
     "description": "The label for category 'Diagrams' in sidebar 'docs'"
   },
   "sidebar.docs.category.Actor Book (Archived)": {
-    "message": "Libro de Actores (Archivado)",
+    "message": "Libro de actores (archivado)",
     "description": "The label for category 'Actor Book (Archived)' in sidebar 'docs'"
   },
   "sidebar.docs.category.API Documentation": {
@@ -48,11 +48,11 @@
     "description": "The label for link 'actix-cors' in sidebar 'docs', linking to 'https://docs.rs/actix-cors/latest/actix_cors/'"
   },
   "sidebar.docs.doc.Quick Start": {
-    "message": "Inicio Rápido",
+    "message": "Inicio rápido",
     "description": "The label for the doc item 'Quick Start' in sidebar 'docs', linking to the doc actix/sec-0-quick-start"
   },
   "sidebar.docs.doc.Getting Started": {
-    "message": "Primeros Pasos",
+    "message": "Primeros pasos",
     "description": "The label for the doc item 'Getting Started' in sidebar 'docs', linking to the doc actix/sec-1-getting-started"
   },
   "sidebar.docs.doc.Actor": {
