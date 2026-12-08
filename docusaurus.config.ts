@@ -3,11 +3,22 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 import { themes as prismThemes } from "prism-react-renderer";
 import englishMessages from "./src/data/site-messages.json";
+import localeConfigs from "./src/data/locales.json";
+import germanMessages from "./i18n/de/site.json";
+import frenchMessages from "./i18n/fr/site.json";
+import chineseMessages from "./i18n/zh-CN/site.json";
 import spanishMessages from "./i18n/es/site.json";
 
 const draculaTheme = prismThemes.dracula;
 const locale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? "en";
-const messages = locale === "es" ? spanishMessages : englishMessages;
+const messagesByLocale: Record<keyof typeof localeConfigs, typeof englishMessages> = {
+  en: englishMessages,
+  es: spanishMessages,
+  de: germanMessages,
+  fr: frenchMessages,
+  "zh-CN": chineseMessages,
+};
+const messages = messagesByLocale[locale as keyof typeof localeConfigs];
 
 const config: Config = {
   title: "Actix Web",
@@ -17,11 +28,8 @@ const config: Config = {
   trailingSlash: true,
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "es"],
-    localeConfigs: {
-      en: { label: "English" },
-      es: { label: "Español" },
-    },
+    locales: Object.keys(localeConfigs),
+    localeConfigs,
   },
   onBrokenLinks: "throw",
   favicon: "img/favicon.png",
@@ -115,7 +123,7 @@ const config: Config = {
     [
       require.resolve("docusaurus-lunr-search"),
       {
-        languages: locale === "es" ? ["es", "en"] : ["en"],
+        languages: locale === "zh-CN" ? ["zh"] : locale === "en" ? ["en"] : [locale, "en"],
         excludeRoutes: ["docs/actix", "docs/actix/**"],
       },
     ],

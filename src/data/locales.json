@@ -1,0 +1,17 @@
+{
+  "en": {
+    "label": "English"
+  },
+  "es": {
+    "label": "Español"
+  },
+  "de": {
+    "label": "Deutsch"
+  },
+  "fr": {
+    "label": "Français"
+  },
+  "zh-CN": {
+    "label": "简体中文"
+  }
+}

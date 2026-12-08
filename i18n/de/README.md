@@ -11,7 +11,7 @@ German currently covers the Welcome page, the homepage hero section, navigation 
 - Translate navigation and documentation sidebar labels in `docusaurus-theme-classic/navbar.json` and `docusaurus-plugin-content-docs/current.json`.
 - Translate configuration messages from `src/data/site-messages.json` in `site.json`.
 
-These files are prepared for a future `/de/` site. The current site build and the `just i18n-check` and `just i18n-check-build` recipes do not include this locale.
+Use `just preview de` to preview the site at `/de/`.
 
 ## Usage Notes
 
