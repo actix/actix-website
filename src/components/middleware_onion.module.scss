@@ -2,13 +2,13 @@
   --onion-surface: var(--ifm-background-color);
   --onion-border: var(--ifm-color-emphasis-300);
   --onion-muted: var(--ifm-color-emphasis-800);
-  --onion-outer: var(--ifm-color-emphasis-600);
-  --onion-middle: var(--ifm-color-emphasis-700);
-  --onion-inner: var(--ifm-color-emphasis-800);
+  --onion-outer: #276657;
+  --onion-middle: #805819;
+  --onion-inner: #395f86;
   --onion-core: var(--ifm-color-primary);
-  --onion-outer-bg: var(--background-color-secondary);
-  --onion-middle-bg: var(--ifm-color-emphasis-100);
-  --onion-inner-bg: var(--ifm-color-emphasis-200);
+  --onion-outer-bg: color-mix(in srgb, var(--onion-outer) 12%, var(--onion-surface));
+  --onion-middle-bg: color-mix(in srgb, var(--onion-middle) 12%, var(--onion-surface));
+  --onion-inner-bg: color-mix(in srgb, var(--onion-inner) 12%, var(--onion-surface));
   --onion-core-bg: color-mix(in srgb, var(--onion-core) 10%, var(--onion-surface));
   --onion-req: var(--ifm-color-emphasis-800);
   --onion-res: var(--ifm-color-primary);
@@ -23,6 +23,9 @@
 }
 
 :global(html[data-theme="dark"]) .root {
+  --onion-outer: #83cfb5;
+  --onion-middle: #e5bc78;
+  --onion-inner: #9cbfe5;
   --onion-early: var(--ifm-color-danger-light);
 }
 
