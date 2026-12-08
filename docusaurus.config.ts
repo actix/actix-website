@@ -47,7 +47,7 @@ const config: Config = {
   },
   themes: ["@docusaurus/theme-mermaid"],
   themeConfig: {
-    image: "img/actix-web-social.png",
+    image: locale === "en" ? "img/actix-web-social.png" : `img/actix-web-social-${locale}.png`,
     navbar: {
       title: "Actix Web",
       logo: {
