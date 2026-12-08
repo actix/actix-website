@@ -9,36 +9,60 @@ import CodeBlock from "@site/src/components/code_block";
 
 # Middleware
 
-Actix Web's middleware system allows us to add additional behavior to request/response processing. Middleware can hook into an incoming request process, enabling us to modify requests as well as halt request processing to return a response early.
-
-Middleware can also hook into response processing.
+Actix Web's middleware system lets you add behavior to request and response processing. Middleware can inspect or modify incoming requests, stop request processing to return a response early, and modify outgoing responses.
 
 For browser-facing APIs, [CORS](/docs/cors) is another common middleware concern.
 
-Typically, middleware is involved in the following actions:
+Middleware is commonly used for these tasks:
 
-- Pre-process the Request
-- Post-process a Response
+- Pre-process a request
+- Post-process a response
 - Modify application state
-- Access external services (redis, logging, sessions)
+- Access external services (Redis, logging, sessions)
 
-Middleware is registered for each `App`, `scope`, or `Resource` and executed in opposite order as registration. In general, a _middleware_ is a type that implements the [_Service trait_][servicetrait] and [_Transform trait_][transformtrait]. Each method in the traits has a default implementation. Each method can return a result immediately or a _future_ object.
+Register middleware on an `App`, `Scope`, or `Resource` with [`wrap`][wrap]. Middleware runs in reverse order of registration: the last registered middleware runs first on incoming requests and last on outgoing responses.
 
-The following demonstrates creating a simple middleware:
+> Actix Web includes built-in middleware such as `Logger`, `DefaultHeaders`, `Compress`, and `ErrorHandlers`.
 
-<CodeBlock example="middleware" file="main.rs" section="simple" />
+**Warning: If you call `wrap()` or `wrap_fn()` multiple times, the last registered middleware runs first.**
 
-Alternatively, for simple use cases, you can use [_wrap_fn_][wrap_fn] to create small, ad-hoc middleware:
+## Writing Custom Middleware
 
-<CodeBlock example="middleware" file="wrap_fn.rs" section="wrap-fn" />
+### Function Middleware With `from_fn` (Recommended)
 
-You can also use [_from_fn_][from_fn] to in combination with [_wrap_][wrap] to create a function as middleware.
+For most application middleware, use [`from_fn`][from_fn] with [`wrap`][wrap]. This lets you write middleware as a standard `async` function without implementing the `Transform` and `Service` traits manually.
+
+A `from_fn` middleware function accepts a [`ServiceRequest`][servicerequest] and a [`Next`][next] service handle. Run pre-processing before calling `next.call(req).await?`, and run post-processing on the returned [`ServiceResponse`][serviceresponse]:
 
 <CodeBlock example="middleware" file="from_fn.rs" section="from-fn" />
 
-> Actix Web provides several useful middleware, such as _logging_, _user sessions_, _compress_, etc.
+For short, ad-hoc middleware, pass a closure to `from_fn` directly:
 
-**Warning: if you use `wrap()` or `wrap_fn()` multiple times, the last occurrence will be executed first.**
+<CodeBlock example="middleware" file="from_fn_closure.rs" section="from-fn-closure" />
+
+#### Returning Early and Using Extractors
+
+A `from_fn` function can also accept standard Actix Web [extractors](extractors.md) (such as `web::Data`) before `ServiceRequest` and `Next`. Avoid body-consuming extractors (such as `web::Json` or `web::Form`) in middleware if a downstream handler also reads the request body.
+
+If you return an `Err(Error)` early, `Result<ServiceResponse<impl MessageBody>, Error>` works as-is. If you return a custom `HttpResponse` early or replace the response body, use [`BoxBody`][boxbody] as the response body type so all return paths share one concrete type:
+
+<CodeBlock example="middleware" file="from_fn_early_return.rs" section="from-fn-early-return" />
+
+### Full `Transform` and `Service` Implementation
+
+Under the hood, a middleware is a type that implements the [`Transform`][transformtrait] trait (the middleware factory) and the [`Service`][servicetrait] trait (the per-request handler).
+
+Use this full construction when writing reusable middleware libraries, or when you need extra customization that `from_fn` does not cover, such as:
+
+- Storing configuration or state on a builder struct
+- Running custom setup logic when the middleware wraps a service
+- Controlling `poll_ready` behavior or custom response body types directly
+
+Both `Transform::new_transform` and `Service::call` return a future, which can resolve immediately (using `std::future::ready`) or perform asynchronous work:
+
+<CodeBlock example="middleware" file="main.rs" section="simple" />
+
+> For small, low-level inline middleware that interacts directly with the `Service` trait, [`wrap_fn`][wrap_fn] is also available. In most cases, `from_fn` is simpler because it supports `async`/`await` directly.
 
 ## Logging
 
@@ -121,4 +145,8 @@ You can use the `ErrorHandlers::handler()` method to register a custom error han
 [transformtrait]: https://docs.rs/actix-web/4/actix_web/dev/trait.Transform.html
 [wrap_fn]: https://docs.rs/actix-web/4/actix_web/struct.App.html#method.wrap_fn
 [from_fn]: https://docs.rs/actix-web/4/actix_web/middleware/fn.from_fn.html
+[next]: https://docs.rs/actix-web/4/actix_web/middleware/struct.Next.html
+[servicerequest]: https://docs.rs/actix-web/4/actix_web/dev/struct.ServiceRequest.html
+[serviceresponse]: https://docs.rs/actix-web/4/actix_web/dev/struct.ServiceResponse.html
+[boxbody]: https://docs.rs/actix-web/4/actix_web/body/struct.BoxBody.html
 [wrap]: https://docs.rs/actix-web/4/actix_web/struct.App.html#method.wrap

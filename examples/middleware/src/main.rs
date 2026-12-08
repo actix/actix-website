@@ -1,6 +1,8 @@
 pub mod default_headers;
 pub mod errorhandler;
 pub mod from_fn;
+pub mod from_fn_closure;
+pub mod from_fn_early_return;
 pub mod logger;
 pub mod user_sessions;
 pub mod wrap_fn;
