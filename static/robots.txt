@@ -3,3 +3,6 @@ Allow: /
 
 Sitemap: https://actix.rs/sitemap.xml
 Sitemap: https://actix.rs/es/sitemap.xml
+Sitemap: https://actix.rs/de/sitemap.xml
+Sitemap: https://actix.rs/fr/sitemap.xml
+Sitemap: https://actix.rs/zh-CN/sitemap.xml

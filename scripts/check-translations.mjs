@@ -109,12 +109,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (extraction.error) throw extraction.error;
   if (extraction.status !== 0) process.exit(extraction.status ?? 1);
 
-  const errors = checkTranslations(process.cwd());
+  const locales = JSON.parse(fs.readFileSync("src/data/locales.json", "utf8"));
+  const errors = Object.keys(locales)
+    .filter((locale) => locale !== "en")
+    .flatMap((locale) => checkTranslations(process.cwd(), { locale }));
 
   if (errors.length > 0) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
   } else {
-    console.log("Spanish translation structure is valid.");
+    console.log("Translation structure is valid.");
   }
 }

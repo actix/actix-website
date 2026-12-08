@@ -8,7 +8,9 @@ const require = createRequire(import.meta.url);
 const lunr = require("lunr");
 
 require("lunr-languages/lunr.stemmer.support")(lunr);
-require("lunr-languages/lunr.es")(lunr);
+for (const language of ["es", "de", "fr", "zh"]) {
+  require(`lunr-languages/lunr.${language}`)(lunr);
+}
 require("lunr-languages/lunr.multi")(lunr);
 
 lunr.tokenizer.separator = /[\s\-/]+/;
@@ -30,70 +32,94 @@ function pageFor(url) {
   );
 }
 
-let spanishPages = 0;
+const locales = Object.keys(JSON.parse(fs.readFileSync("src/data/locales.json", "utf8")));
+const translations = locales.filter((locale) => locale !== "en");
+let translatedPages = 0;
 
-for (const [file, html] of pages) {
-  if (file.startsWith("es/") || fs.existsSync(path.join("static", file))) continue;
-
-  const translatedFile = `es/${file}`;
-  const translated = pages.get(translatedFile);
-
-  assert.ok(translated, `Missing Spanish route for ${file}`);
-  assert.match(html, /<html[^>]+lang="en"/, file);
-  assert.match(translated, /<html[^>]+lang="es"/, translatedFile);
-
-  if (file !== "404.html") {
-    assert.match(translated, /rel="alternate"[^>]+hreflang="en"/, translatedFile);
-    assert.match(translated, /rel="alternate"[^>]+hreflang="es"/, translatedFile);
-    assert.match(
-      translated,
-      /rel="canonical"[^>]+href="https:\/\/actix\.rs\/es\/(?:[^"]*\/)?"/,
-      translatedFile,
-    );
-  }
-
-  const route = `/es/${file.replace(/index\.html$/, "")}`;
-
-  for (const [tag, href] of [...translated.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)].map(
-    (match) => [match[0], match[1]],
-  )) {
-    const url = new URL(href.replaceAll("&amp;", "&"), `https://actix.rs${route}`);
-
-    if (url.origin !== "https://actix.rs") continue;
-
-    const target = pageFor(url);
-
-    if (!target) {
-      assert.ok(
-        fs.existsSync(path.join(buildDirectory, decodeURIComponent(url.pathname))),
-        `Broken link in ${translatedFile}: ${href}`,
-      );
+for (const locale of translations) {
+  for (const [file, html] of pages) {
+    if (translations.includes(file.split("/")[0]) || fs.existsSync(path.join("static", file)))
       continue;
-    }
 
-    if (file === "index.html" || file === "docs/index.html") {
+    const translatedFile = `${locale}/${file}`;
+    const translated = pages.get(translatedFile);
+
+    assert.ok(translated, `Missing ${locale} route for ${file}`);
+    assert.match(html, /<html[^>]+lang="en"/, file);
+    assert.match(translated, new RegExp(`<html[^>]+lang="${locale}"`, "i"), translatedFile);
+
+    const suffix = file.replace(/index\.html$/, "");
+    const route = `/${locale}/${suffix}`;
+
+    if (file !== "404.html") {
+      for (const language of locales) {
+        const alternate = language === "en" ? `/${suffix}` : `/${language}/${suffix}`;
+        assert.match(
+          translated,
+          new RegExp(`<a href="${alternate}"[^>]* lang="${language}"`),
+          translatedFile,
+        );
+        assert.match(
+          translated,
+          new RegExp(`rel="alternate"[^>]+hreflang="${language}"`, "i"),
+          translatedFile,
+        );
+      }
       assert.ok(
-        url.pathname === "/es" || url.pathname.startsWith("/es/") || tag.includes('lang="en"'),
-        `Link leaves Spanish in ${translatedFile}: ${href}`,
+        translated.includes(`rel="canonical" href="https://actix.rs${route}"`),
+        translatedFile,
       );
     }
 
-    if (url.hash) {
-      const id = decodeURIComponent(url.hash.slice(1));
+    for (const [tag, href] of [...translated.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)].map(
+      (match) => [match[0], match[1]],
+    )) {
+      const url = new URL(href.replaceAll("&amp;", "&"), `https://actix.rs${route}`);
 
-      assert.ok(
-        pages.get(target).includes(`id="${id}"`),
-        `Broken anchor in ${translatedFile}: ${href}`,
-      );
+      if (url.origin !== "https://actix.rs") continue;
+
+      const target = pageFor(url);
+
+      if (!target) {
+        assert.ok(
+          fs.existsSync(path.join(buildDirectory, decodeURIComponent(url.pathname))),
+          `Broken link in ${translatedFile}: ${href}`,
+        );
+        continue;
+      }
+
+      if (file === "index.html" || file === "docs/index.html") {
+        assert.ok(
+          url.pathname === `/${locale}` ||
+            url.pathname.startsWith(`/${locale}/`) ||
+            locales.some((language) => tag.includes(`lang="${language}"`)),
+          `Link leaves ${locale} in ${translatedFile}: ${href}`,
+        );
+      }
+
+      if (url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+
+        assert.ok(
+          pages.get(target).includes(`id="${id}"`),
+          `Broken anchor in ${translatedFile}: ${href}`,
+        );
+      }
     }
+
+    translatedPages += 1;
   }
-
-  spanishPages += 1;
+  const sitemap = fs.readFileSync(path.join(buildDirectory, locale, "sitemap.xml"), "utf8");
+  assert.ok(hasSitemapUrl(sitemap, `https://actix.rs/${locale}/docs/`));
 }
 
 for (const [prefix, term, expectedPage] of [
   ["", "requests", "/docs/extractors/"],
   ["/es", "bienvenido", "/es/docs/"],
+  ["/de", "willkommen", "/de/docs/"],
+  ["/fr", "bienvenue", "/fr/docs/"],
+  ["/zh-CN", "欢迎", "/zh-CN/docs/"],
+  ["/zh-CN", "requests", "/zh-CN/docs/extractors/"],
 ]) {
   const { searchDocs: documents } = JSON.parse(
     fs.readFileSync(path.join(buildDirectory, prefix, "search-doc.json"), "utf8"),
@@ -102,7 +128,7 @@ for (const [prefix, term, expectedPage] of [
   assert.ok(documents.length > 0, `Empty search index: ${prefix}`);
   assert.ok(
     documents.every((doc) =>
-      prefix ? doc.url.startsWith(`${prefix}/`) : !doc.url.startsWith("/es/"),
+      prefix ? doc.url.startsWith(`${prefix}/`) : !translations.includes(doc.url.split("/")[1]),
     ),
     `Mixed search locales: ${prefix}`,
   );
@@ -124,9 +150,7 @@ for (const [prefix, term, expectedPage] of [
 
 const spanishHome = pages.get("es/index.html");
 const spanishWelcome = pages.get("es/docs/index.html");
-const spanishSitemap = fs.readFileSync(path.join(buildDirectory, "es/sitemap.xml"), "utf8");
 
-assert.ok(hasSitemapUrl(spanishSitemap, "https://actix.rs/es/docs/"));
 assert.ok(spanishHome.includes("Actix Web es un framework web"));
 assert.ok(spanishHome.includes("Primeros pasos"));
 assert.ok(spanishHome.includes("Pausar la animación"));
@@ -153,5 +177,5 @@ assert.ok(
 );
 
 console.log(
-  `Checked ${spanishPages} locale routes, English fallback, internal links, anchors, metadata, edit links, and both search indexes.`,
+  `Checked ${translatedPages} locale routes, English fallback, internal links, anchors, metadata, edit links, and all search indexes.`,
 );

@@ -11,4 +11,4 @@ Simplified Chinese currently covers the Welcome page, the homepage hero section,
 - Translate navigation and documentation sidebar labels in `docusaurus-theme-classic/navbar.json` and `docusaurus-plugin-content-docs/current.json`.
 - Translate configuration messages from `src/data/site-messages.json` in `site.json`.
 
-These files are prepared for a future `/zh-CN/` site. The current site build and the `just i18n-check` and `just i18n-check-build` recipes do not include this locale.
+Use `just preview zh-CN` to preview the site at `/zh-CN/`.
