@@ -1,0 +1,14 @@
+# Actix Web
+
+> Actix Web is a web framework for building HTTP APIs and web applications in Rust.
+
+## Official Guide
+
+- [Getting Started](https://actix.rs/docs/getting-started/): Create a Cargo project and run a first Actix Web server.
+- [Application Setup and Shared State](https://actix.rs/docs/application/): Configure routes, scopes, and shared application state.
+- [Request Data Extraction](https://actix.rs/docs/extractors/): Read path parameters, query strings, JSON, and forms with typed extractors.
+
+## API Reference and Examples
+
+- [Actix Web API Reference](https://docs.rs/actix-web/latest/actix_web/): Look up types, traits, and functions in the core crate.
+- [Actix Web Examples](https://github.com/actix/examples): Browse runnable applications covering databases, TLS, WebSockets, and authentication.
