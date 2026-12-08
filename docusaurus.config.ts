@@ -11,6 +11,8 @@ import spanishMessages from "./i18n/es/site.json";
 
 const draculaTheme = prismThemes.dracula;
 const locale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? "en";
+// Lunr uses the language subtag (for example, "zh" for "zh-CN").
+const [searchLanguage] = locale.split("-");
 const messagesByLocale: Record<keyof typeof localeConfigs, typeof englishMessages> = {
   en: englishMessages,
   es: spanishMessages,
@@ -123,7 +125,7 @@ const config: Config = {
     [
       require.resolve("docusaurus-lunr-search"),
       {
-        languages: locale === "zh-CN" ? ["zh"] : locale === "en" ? ["en"] : [locale, "en"],
+        languages: searchLanguage === "en" ? ["en"] : [searchLanguage, "en"],
         excludeRoutes: ["docs/actix", "docs/actix/**"],
       },
     ],

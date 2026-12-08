@@ -119,6 +119,7 @@ for (const [prefix, term, expectedPage] of [
   ["/de", "willkommen", "/de/docs/"],
   ["/fr", "bienvenue", "/fr/docs/"],
   ["/zh-CN", "欢迎", "/zh-CN/docs/"],
+  ["/zh-CN", "requests", "/zh-CN/docs/extractors/"],
 ]) {
   const { searchDocs: documents } = JSON.parse(
     fs.readFileSync(path.join(buildDirectory, prefix, "search-doc.json"), "utf8"),
