@@ -699,17 +699,6 @@ const MiddlewareOnion = () => {
             })}
           </g>
         </svg>
-      </div>
-
-      <figcaption className={styles.caption} aria-live="polite">
-        {current ? (
-          <div>
-            <strong>{current.title}</strong>
-            <p>{current.description}</p>
-          </div>
-        ) : (
-          <p>{scenario.overview}</p>
-        )}
 
         <div className={styles.legend}>
           <span>
@@ -727,6 +716,17 @@ const MiddlewareOnion = () => {
             </span>
           )}
         </div>
+      </div>
+
+      <figcaption className={styles.caption} aria-live="polite">
+        {current ? (
+          <div>
+            <strong>{current.title}</strong>
+            <p>{current.description}</p>
+          </div>
+        ) : (
+          <p>{scenario.overview}</p>
+        )}
       </figcaption>
     </figure>
   );
