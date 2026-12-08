@@ -6,6 +6,7 @@ description: >-
 ---
 
 import CodeBlock from "@site/src/components/code_block";
+import MiddlewareOnion from "@site/src/components/middleware_onion";
 
 # Middleware
 
@@ -25,6 +26,12 @@ Register middleware on an `App`, `Scope`, or `Resource` with [`wrap`][wrap]. Mid
 > Actix Web includes built-in middleware such as `Logger`, `DefaultHeaders`, `Compress`, and `ErrorHandlers`.
 
 **Warning: If you call `wrap()` or `wrap_fn()` multiple times, the last registered middleware runs first.**
+
+## Execution Order (The Onion Model)
+
+Each `.wrap()` call adds a new outer layer around the layers registered before it, like the skins of an onion. An incoming request moves inward from the outermost layer to the route handler, and the outgoing response moves back outward in reverse order.
+
+<MiddlewareOnion />
 
 ## Writing Custom Middleware
 

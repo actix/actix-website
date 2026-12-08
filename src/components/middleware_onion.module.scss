@@ -1,0 +1,244 @@
+.root {
+  --onion-surface: var(--ifm-background-color);
+  --onion-border: var(--ifm-color-emphasis-300);
+  --onion-muted: var(--ifm-color-emphasis-800);
+  --onion-outer: #276657;
+  --onion-middle: #805819;
+  --onion-inner: #395f86;
+  --onion-core: var(--ifm-color-primary);
+  --onion-outer-bg: color-mix(in srgb, var(--onion-outer) 12%, var(--onion-surface));
+  --onion-middle-bg: color-mix(in srgb, var(--onion-middle) 12%, var(--onion-surface));
+  --onion-inner-bg: color-mix(in srgb, var(--onion-inner) 12%, var(--onion-surface));
+  --onion-core-bg: color-mix(in srgb, var(--onion-core) 10%, var(--onion-surface));
+  --onion-req: var(--ifm-color-emphasis-800);
+  --onion-res: var(--ifm-color-primary);
+  --onion-early: var(--ifm-color-danger-darkest);
+  --onion-req-fill: #475569;
+  --onion-res-fill: #7036ab;
+  --onion-early-fill: #a53036;
+
+  margin: 0 0 var(--ifm-leading);
+  border: 1px solid var(--onion-border);
+  border-radius: var(--ifm-code-border-radius);
+}
+
+:global(html[data-theme="dark"]) .root {
+  --onion-outer: #83cfb5;
+  --onion-middle: #e5bc78;
+  --onion-inner: #9cbfe5;
+  --onion-early: var(--ifm-color-danger-light);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--onion-border);
+}
+
+.tablist {
+  display: flex;
+}
+
+.stepControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.4rem;
+}
+
+.stepButton {
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--onion-border);
+  border-radius: var(--ifm-code-border-radius);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+
+  &:hover {
+    border-color: var(--ifm-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.stepButtonActive {
+  border-color: var(--ifm-color-primary);
+  background: var(--onion-core-bg);
+}
+
+.codePanel {
+  padding: var(--ifm-pre-padding);
+  border-bottom: 1px solid var(--onion-border);
+  background: var(--ifm-pre-background);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.codeLine {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  white-space: pre;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.codeLineHighlighted {
+  background: var(--onion-core-bg);
+}
+
+.codeLineDimmed {
+  color: var(--onion-muted);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dotOuter {
+  background: var(--onion-outer);
+}
+
+.dotMiddle {
+  background: var(--onion-middle);
+}
+
+.dotInner {
+  background: var(--onion-inner);
+}
+
+.dotCore {
+  background: var(--onion-core);
+}
+
+.dotNone {
+  background: transparent;
+}
+
+.comment {
+  color: var(--onion-muted);
+}
+
+.diagramBox {
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  min-width: 38rem;
+  height: auto;
+  user-select: none;
+}
+
+.shell {
+  transition:
+    opacity 180ms ease,
+    stroke-width 180ms ease;
+}
+
+.shellDimmed {
+  opacity: 0.34;
+}
+
+.shellActive {
+  > rect:first-child {
+    stroke: var(--ifm-color-primary);
+    stroke-width: 2.5;
+  }
+}
+
+.stepNode {
+  cursor: pointer;
+  transition: opacity 180ms ease;
+
+  &:focus-visible circle {
+    stroke: var(--ifm-color-primary);
+    stroke-width: 3;
+  }
+}
+
+.stepNodeDimmed {
+  opacity: 0.28;
+}
+
+.arrow {
+  transition: opacity 180ms ease;
+}
+
+.arrowDimmed {
+  opacity: 0.22;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid var(--onion-border);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--onion-muted);
+  font-size: 0.78rem;
+
+  code {
+    padding: 0 0.2rem;
+    border: 0;
+    background: transparent;
+    font-size: 0.95em;
+  }
+}
+
+.legendSwatch {
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+  width: 1.1rem;
+  height: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepButton,
+  .codeLine,
+  .shell,
+  .stepNode,
+  .arrow {
+    transition: none;
+  }
+}
