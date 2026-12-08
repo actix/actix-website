@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import React, { useId, useState } from "react";
+import tabStyles from "./code_tabs.module.scss";
 import styles from "./middleware_onion.module.scss";
 
 type ScenarioId = "normal" | "early";
@@ -204,7 +205,9 @@ const MiddlewareOnion = () => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const scenario = scenarios[mode];
-  const current = activeStep ? (scenario.steps.find((step) => step.n === activeStep) ?? null) : null;
+  const current = activeStep
+    ? (scenario.steps.find((step) => step.n === activeStep) ?? null)
+    : null;
 
   const reqMarkerId = `${uid}-arrow-req`;
   const resMarkerId = `${uid}-arrow-res`;
@@ -237,7 +240,7 @@ const MiddlewareOnion = () => {
           <button
             type="button"
             role="tab"
-            className={styles.tab}
+            className={tabStyles.tab}
             aria-selected={mode === "normal"}
             onClick={() => switchMode("normal")}
           >
@@ -246,7 +249,7 @@ const MiddlewareOnion = () => {
           <button
             type="button"
             role="tab"
-            className={styles.tab}
+            className={tabStyles.tab}
             aria-selected={mode === "early"}
             onClick={() => switchMode("early")}
           >
@@ -295,7 +298,9 @@ const MiddlewareOnion = () => {
         >
           <span className={clsx(styles.dot, styles.dotInner)} aria-hidden="true" />
           <span>{"    .wrap(from_fn(headers))  "}</span>
-          <span className={styles.comment}>{"// 1st .wrap() → innermost layer (wraps Handler)"}</span>
+          <span className={styles.comment}>
+            {"// 1st .wrap() → innermost layer (wraps Handler)"}
+          </span>
         </div>
 
         <div
@@ -395,13 +400,7 @@ const MiddlewareOnion = () => {
             >
               Client
             </text>
-            <text
-              x="44"
-              y="206"
-              textAnchor="middle"
-              fontSize="10.5"
-              fill="var(--onion-muted)"
-            >
+            <text x="44" y="206" textAnchor="middle" fontSize="10.5" fill="var(--onion-muted)">
               HTTP
             </text>
           </g>
@@ -440,7 +439,7 @@ const MiddlewareOnion = () => {
               height="298"
               rx="24"
               fill="var(--onion-outer-bg)"
-              stroke="var(--onion-outer-border)"
+              stroke="var(--onion-border)"
               strokeWidth="1.75"
               strokeDasharray={isLayerSkipped("outer") ? "5 4" : undefined}
             />
@@ -448,14 +447,13 @@ const MiddlewareOnion = () => {
             <text x="145" y="38.5" fontSize="13" fontWeight="700" fill="var(--ifm-font-color-base)">
               Logger
             </text>
-            <rect x="198" y="24" width="132" height="19" rx="9.5" fill="var(--onion-outer-pill)" />
             <text
               x="264"
               y="37"
               textAnchor="middle"
               fontSize="10.5"
               fontWeight="600"
-              fill="var(--onion-outer)"
+              fill="var(--onion-muted)"
             >
               3rd .wrap() · outermost
             </text>
@@ -474,7 +472,7 @@ const MiddlewareOnion = () => {
               height="244"
               rx="18"
               fill="var(--onion-middle-bg)"
-              stroke="var(--onion-middle-border)"
+              stroke="var(--onion-border)"
               strokeWidth="1.75"
               strokeDasharray={isLayerSkipped("middle") ? "5 4" : undefined}
             />
@@ -482,7 +480,6 @@ const MiddlewareOnion = () => {
             <text x="273" y="76.5" fontSize="13" fontWeight="700" fill="var(--ifm-font-color-base)">
               Auth
             </text>
-            <rect x="312" y="62" width="114" height="19" rx="9.5" fill="var(--onion-middle-pill)" />
             <text
               x="369"
               y="75"
@@ -508,7 +505,7 @@ const MiddlewareOnion = () => {
               height="190"
               rx="14"
               fill="var(--onion-inner-bg)"
-              stroke="var(--onion-inner-border)"
+              stroke="var(--onion-border)"
               strokeWidth="1.75"
               strokeDasharray={isLayerSkipped("inner") ? "5 4" : undefined}
             />
@@ -522,7 +519,6 @@ const MiddlewareOnion = () => {
             >
               Headers
             </text>
-            <rect x="462" y="100" width="128" height="19" rx="9.5" fill="var(--onion-inner-pill)" />
             <text
               x="526"
               y="113"
@@ -548,7 +544,7 @@ const MiddlewareOnion = () => {
               height="132"
               rx="11"
               fill="var(--onion-core-bg)"
-              stroke="var(--onion-core-border)"
+              stroke="var(--onion-border)"
               strokeWidth="2"
               strokeDasharray={isLayerSkipped("core") ? "5 4" : undefined}
             />
@@ -572,13 +568,7 @@ const MiddlewareOnion = () => {
             >
               GET /
             </text>
-            <text
-              x="567"
-              y="224"
-              textAnchor="middle"
-              fontSize="10.5"
-              fill="var(--onion-muted)"
-            >
+            <text x="567" y="224" textAnchor="middle" fontSize="10.5" fill="var(--onion-muted)">
               {mode === "early" ? "not reached" : "builds response"}
             </text>
           </g>
@@ -714,11 +704,7 @@ const MiddlewareOnion = () => {
       <figcaption className={styles.caption} aria-live="polite">
         {current ? (
           <div>
-            <div className={styles.stepBadgeRow}>
-              <span className={styles.stepPill} style={{ background: fillForKind(current.kind) }}>
-                {current.title}
-              </span>
-            </div>
+            <strong>{current.title}</strong>
             <p>{current.description}</p>
           </div>
         ) : (
@@ -726,16 +712,16 @@ const MiddlewareOnion = () => {
         )}
 
         <div className={styles.legend}>
-          <span className={styles.legendItem}>
+          <span>
             <span className={styles.legendSwatch} style={{ background: "var(--onion-req)" }} />
             Incoming request (before <code>next.call</code>)
           </span>
-          <span className={styles.legendItem}>
+          <span>
             <span className={styles.legendSwatch} style={{ background: "var(--onion-res)" }} />
             Outgoing response (after <code>next.call</code>)
           </span>
           {mode === "early" && (
-            <span className={styles.legendItem}>
+            <span>
               <span className={styles.legendSwatch} style={{ background: "var(--onion-early)" }} />
               Early return (skips inner layers)
             </span>

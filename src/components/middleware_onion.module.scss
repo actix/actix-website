@@ -1,68 +1,29 @@
 .root {
-  --onion-outer: #0d9488;
-  --onion-outer-bg: rgba(13, 148, 136, 0.08);
-  --onion-outer-border: rgba(13, 148, 136, 0.45);
-  --onion-outer-pill: rgba(13, 148, 136, 0.14);
-
-  --onion-middle: #d97706;
-  --onion-middle-bg: rgba(217, 119, 6, 0.08);
-  --onion-middle-border: rgba(217, 119, 6, 0.48);
-  --onion-middle-pill: rgba(217, 119, 6, 0.14);
-
-  --onion-inner: #2563eb;
-  --onion-inner-bg: rgba(37, 99, 235, 0.08);
-  --onion-inner-border: rgba(37, 99, 235, 0.45);
-  --onion-inner-pill: rgba(37, 99, 235, 0.14);
-
-  --onion-core: #7036ab;
-  --onion-core-bg: rgba(112, 54, 171, 0.1);
-  --onion-core-border: rgba(112, 54, 171, 0.55);
-
-  --onion-req: #0284c7;
-  --onion-req-fill: #0284c7;
-  --onion-res: #7036ab;
-  --onion-res-fill: #7036ab;
-  --onion-early: #dc2626;
-  --onion-early-fill: #dc2626;
   --onion-surface: var(--ifm-background-color);
-  --onion-code-bg: var(--ifm-code-background);
-  --onion-muted: var(--ifm-color-emphasis-700);
   --onion-border: var(--ifm-color-emphasis-300);
+  --onion-muted: var(--ifm-color-emphasis-800);
+  --onion-outer: var(--ifm-color-emphasis-600);
+  --onion-middle: var(--ifm-color-emphasis-700);
+  --onion-inner: var(--ifm-color-emphasis-800);
+  --onion-core: var(--ifm-color-primary);
+  --onion-outer-bg: var(--background-color-secondary);
+  --onion-middle-bg: var(--ifm-color-emphasis-100);
+  --onion-inner-bg: var(--ifm-color-emphasis-200);
+  --onion-core-bg: color-mix(in srgb, var(--onion-core) 10%, var(--onion-surface));
+  --onion-req: var(--ifm-color-emphasis-800);
+  --onion-res: var(--ifm-color-primary);
+  --onion-early: var(--ifm-color-danger-darkest);
+  --onion-req-fill: #475569;
+  --onion-res-fill: #7036ab;
+  --onion-early-fill: #a53036;
 
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: var(--ifm-leading);
+  margin: 0 0 var(--ifm-leading);
+  border: 1px solid var(--onion-border);
+  border-radius: var(--ifm-code-border-radius);
 }
 
 :global(html[data-theme="dark"]) .root {
-  --onion-outer: #2dd4bf;
-  --onion-outer-bg: rgba(45, 212, 191, 0.08);
-  --onion-outer-border: rgba(45, 212, 191, 0.42);
-  --onion-outer-pill: rgba(45, 212, 191, 0.16);
-
-  --onion-middle: #fbbf24;
-  --onion-middle-bg: rgba(251, 191, 36, 0.08);
-  --onion-middle-border: rgba(251, 191, 36, 0.42);
-  --onion-middle-pill: rgba(251, 191, 36, 0.16);
-
-  --onion-inner: #60a5fa;
-  --onion-inner-bg: rgba(96, 165, 250, 0.08);
-  --onion-inner-border: rgba(96, 165, 250, 0.42);
-  --onion-inner-pill: rgba(96, 165, 250, 0.16);
-
-  --onion-core: #c084fc;
-  --onion-core-bg: rgba(192, 132, 252, 0.12);
-  --onion-core-border: rgba(192, 132, 252, 0.5);
-
-  --onion-req: #38bdf8;
-  --onion-req-fill: #0284c7;
-  --onion-res: #c084fc;
-  --onion-res-fill: #7e22ce;
-  --onion-early: #f87171;
-  --onion-early-fill: #dc2626;
-  --onion-surface: var(--background-color-secondary);
-  --onion-muted: var(--ifm-color-emphasis-600);
+  --onion-early: var(--ifm-color-danger-light);
 }
 
 .controls {
@@ -70,55 +31,26 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--onion-border);
 }
 
 .tablist {
-  display: inline-flex;
-  gap: 0.125rem;
-  padding: 0.2rem;
-  border: 1px solid var(--onion-border);
-  border-radius: var(--ifm-code-border-radius);
-  background: var(--ifm-color-emphasis-100);
-}
-
-.tab {
-  padding: 0.35rem 0.7rem;
-  border: 0;
-  border-radius: calc(var(--ifm-code-border-radius) - 2px);
-  background: transparent;
-  color: var(--onion-muted);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease;
-
-  &[aria-selected="true"] {
-    background: var(--onion-surface);
-    color: var(--ifm-font-color-base);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--ifm-color-primary);
-    outline-offset: 1px;
-  }
+  display: flex;
 }
 
 .stepControls {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  padding-block: 0.4rem;
 }
 
 .stepButton {
   padding: 0.32rem 0.65rem;
   border: 1px solid var(--onion-border);
   border-radius: var(--ifm-code-border-radius);
-  background: var(--onion-surface);
+  background: transparent;
   color: var(--ifm-font-color-base);
   font: inherit;
   font-size: 0.82rem;
@@ -144,10 +76,9 @@
 }
 
 .codePanel {
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--onion-border);
-  border-radius: var(--ifm-code-border-radius);
-  background: var(--onion-code-bg);
+  padding: var(--ifm-pre-padding);
+  border-bottom: 1px solid var(--onion-border);
+  background: var(--ifm-pre-background);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.82rem;
   line-height: 1.7;
@@ -163,7 +94,7 @@
   white-space: pre;
   transition:
     background-color 160ms ease,
-    opacity 160ms ease;
+    color 160ms ease;
 }
 
 .codeLineHighlighted {
@@ -171,7 +102,7 @@
 }
 
 .codeLineDimmed {
-  opacity: 0.52;
+  color: var(--onion-muted);
 }
 
 .dot {
@@ -206,15 +137,14 @@
 }
 
 .diagramBox {
-  padding: 0.9rem 0.75rem 0.75rem;
-  border: 1px solid var(--onion-border);
-  border-radius: var(--ifm-code-border-radius);
-  background: var(--onion-surface);
+  overflow-x: auto;
+  padding: 1rem;
 }
 
 .svg {
   display: block;
   width: 100%;
+  min-width: 38rem;
   height: auto;
   user-select: none;
 }
@@ -230,7 +160,10 @@
 }
 
 .shellActive {
-  stroke-width: 2.5;
+  > rect:first-child {
+    stroke: var(--ifm-color-primary);
+    stroke-width: 2.5;
+  }
 }
 
 .stepNode {
@@ -259,31 +192,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.8rem 0.95rem;
-  border: 1px solid var(--onion-border);
-  border-radius: var(--ifm-code-border-radius);
-  background: var(--onion-surface);
-  font-size: 0.9rem;
+  padding: 1rem;
+  border-top: 1px solid var(--onion-border);
+  font-size: 0.9375rem;
   line-height: 1.5;
 
   p {
     margin: 0;
   }
-}
-
-.stepBadgeRow {
-  display: flex;
-  align-items: center;
-  margin-bottom: 0.25rem;
-}
-
-.stepPill {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 600;
 }
 
 .legend {
@@ -302,20 +218,16 @@
   }
 }
 
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
 .legendSwatch {
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
   width: 1.1rem;
   height: 3px;
   border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab,
   .stepButton,
   .codeLine,
   .shell,
