@@ -1,12 +1,12 @@
 {
   "home.hero.tagline": {
-    "message": "Actix Web 是一个{qualities}的 Rust Web 框架"
+    "message": "Actix Web 是一款{qualities}的 Rust Web 框架"
   },
   "home.hero.qualities": {
-    "message": "强大、务实且极快"
+    "message": "功能强大、实用且极速"
   },
   "home.getStarted": {
-    "message": "快速开始"
+    "message": "快速入门"
   },
   "home.seeBenchmarks": {
     "message": "查看基准测试"
@@ -24,7 +24,7 @@
     "message": "Actix Web 项目动态"
   },
   "home.activity.stars": {
-    "message": "{count} 个 GitHub 星标"
+    "message": "{count} GitHub 星标"
   },
   "home.activity.released": {
     "message": "发布于 {date}"

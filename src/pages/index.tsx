@@ -263,6 +263,12 @@ const resumeAnimationLabel = translate({
 });
 const pauseAnimationLabel = translate({ id: "home.animation.pause", message: "Pause Animation" });
 
+const activityStars = (value: number, locale: string) =>
+  new Intl.NumberFormat(locale === "en" ? "en-US" : locale, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+
 const activityDate = (value: string, locale: string) =>
   new Intl.DateTimeFormat(locale === "en" ? "en-US" : locale, {
     month: "short",
@@ -288,13 +294,7 @@ const ProjectActivity = () => {
             <Translate
               id="home.activity.stars"
               values={{
-                count: (
-                  <strong>
-                    {activity.stars >= 1000
-                      ? `${Math.floor(activity.stars / 1000).toLocaleString(currentLocale)}k`
-                      : activity.stars.toLocaleString(currentLocale)}
-                  </strong>
-                ),
+                count: <strong>{activityStars(activity.stars, currentLocale)}</strong>,
               }}
             >
               {"{count} GitHub stars"}
