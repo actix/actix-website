@@ -8,6 +8,7 @@ import germanMessages from "./i18n/de/site.json";
 import frenchMessages from "./i18n/fr/site.json";
 import chineseMessages from "./i18n/zh-CN/site.json";
 import spanishMessages from "./i18n/es/site.json";
+import hindiMessages from "./i18n/hi/site.json";
 
 const draculaTheme = prismThemes.dracula;
 const locale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? "en";
@@ -19,6 +20,7 @@ const messagesByLocale: Record<keyof typeof localeConfigs, typeof englishMessage
   de: germanMessages,
   fr: frenchMessages,
   "zh-CN": chineseMessages,
+  hi: hindiMessages,
 };
 const messages = messagesByLocale[locale as keyof typeof localeConfigs];
 

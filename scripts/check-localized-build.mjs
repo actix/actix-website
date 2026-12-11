@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const lunr = require("lunr");
 
 require("lunr-languages/lunr.stemmer.support")(lunr);
-for (const language of ["es", "de", "fr", "zh"]) {
+for (const language of ["es", "de", "fr", "zh", "hi"]) {
   require(`lunr-languages/lunr.${language}`)(lunr);
 }
 require("lunr-languages/lunr.multi")(lunr);
@@ -120,6 +120,8 @@ for (const [prefix, term, expectedPage] of [
   ["/fr", "bienvenue", "/fr/docs/"],
   ["/zh-CN", "欢迎", "/zh-CN/docs/"],
   ["/zh-CN", "requests", "/zh-CN/docs/extractors/"],
+  ["/hi", "स्वागत", "/hi/docs/"],
+  ["/hi", "requests", "/hi/docs/extractors/"],
 ]) {
   const { searchDocs: documents } = JSON.parse(
     fs.readFileSync(path.join(buildDirectory, prefix, "search-doc.json"), "utf8"),

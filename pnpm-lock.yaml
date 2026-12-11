@@ -168,6 +168,9 @@ overrides:
   tinypool@<2.1.2: ^2.2.0
   uuid@<11.1.1: '>=11.1.1'
 
+patchedDependencies:
+  lunr-languages@1.24.0: 653a5e54a24249fc81ad6e70050a1e636c2d0877da448ad3067d43b85db5bf0c
+
 importers:
 
   .:
@@ -207,7 +210,7 @@ importers:
         version: 2.3.9
       lunr-languages:
         specifier: ^1.24.0
-        version: 1.24.0
+        version: 1.24.0(patch_hash=653a5e54a24249fc81ad6e70050a1e636c2d0877da448ad3067d43b85db5bf0c)
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
@@ -10781,7 +10784,7 @@ snapshots:
       hast-util-to-text: 2.0.1
       hogan.js: 3.0.2
       lunr: 2.3.9
-      lunr-languages: 1.24.0
+      lunr-languages: 1.24.0(patch_hash=653a5e54a24249fc81ad6e70050a1e636c2d0877da448ad3067d43b85db5bf0c)
       mark.js: 8.11.1
       minimatch: 3.1.5
       react: 19.3.1
@@ -11790,7 +11793,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lunr-languages@1.24.0: {}
+  lunr-languages@1.24.0(patch_hash=653a5e54a24249fc81ad6e70050a1e636c2d0877da448ad3067d43b85db5bf0c): {}
 
   lunr@2.3.9: {}
 
