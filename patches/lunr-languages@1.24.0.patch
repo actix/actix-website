@@ -1,0 +1,23 @@
+diff --git a/lunr.hi.js b/lunr.hi.js
+index 1111111..2222222 100644
+--- a/lunr.hi.js
++++ b/lunr.hi.js
+@@ -104,18 +104,6 @@
+       }
+     })();
+ 
+-    var segmenter = lunr.wordcut;
+-    segmenter.init();
+-    lunr.hi.tokenizer = function(obj) {
+-      if (!arguments.length || obj == null || obj == undefined) return []
+-      if (Array.isArray(obj)) return obj.map(function(t) {
+-        return isLunr2 ? new lunr.Token(t.toLowerCase()) : t.toLowerCase()
+-      });
+-
+-      var str = obj.toString().toLowerCase().replace(/^\s+/, '');
+-      return segmenter.cut(str).split('|');
+-    }
+-
+     lunr.Pipeline.registerFunction(lunr.hi.stemmer, 'stemmer-hi');
+     lunr.Pipeline.registerFunction(lunr.hi.stopWordFilter, 'stopWordFilter-hi');
+ 

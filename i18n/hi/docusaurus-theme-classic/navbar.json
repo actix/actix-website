@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "Actix Web",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Actix Web लोगो",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentation": {
+    "message": "दस्तावेज़ीकरण",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Community": {
+    "message": "समुदाय",
+    "description": "Navbar item with label Community"
+  },
+  "item.label.Code": {
+    "message": "कोड",
+    "description": "Navbar item with label Code"
+  }
+}
