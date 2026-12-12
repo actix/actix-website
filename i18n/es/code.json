@@ -29,6 +29,36 @@
   "home.activity.released": {
     "message": "Publicado el {date}"
   },
+  "home.highlights.typeSafety.title": {
+    "message": "Fuerte seguridad de tipos"
+  },
+  "home.highlights.typeSafety.description": {
+    "message": "Las solicitudes y respuestas tipadas hacen explícitos los contratos de los manejadores."
+  },
+  "home.highlights.batteriesIncluded.title": {
+    "message": "Todo incluido"
+  },
+  "home.highlights.batteriesIncluded.description": {
+    "message": "Comienza rápido con un amplio ecosistema oficial."
+  },
+  "home.highlights.trustedInProduction.title": {
+    "message": "Probado en producción"
+  },
+  "home.highlights.trustedInProduction.description": {
+    "message": "Más de {downloads} y sumando."
+  },
+  "home.highlights.trustedInProduction.downloads": {
+    "message": "{count} de descargas"
+  },
+  "home.highlights.performance.title": {
+    "message": "Diseñado para el rendimiento"
+  },
+  "home.highlights.performance.description": {
+    "message": "Alto rendimiento. Baja latencia. Requisitos de memoria mínimos."
+  },
+  "home.highlights.performance.benchmarks": {
+    "message": "Verificado por pruebas de rendimiento independientes."
+  },
   "theme.ErrorPageContent.title": {
     "message": "Esta página ha fallado.",
     "description": "The title of the fallback page when the page crashed"

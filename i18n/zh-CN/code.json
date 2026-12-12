@@ -29,6 +29,36 @@
   "home.activity.released": {
     "message": "发布于 {date}"
   },
+  "home.highlights.typeSafety.title": {
+    "message": "强大的类型安全"
+  },
+  "home.highlights.typeSafety.description": {
+    "message": "类型化的请求和响应让处理函数的契约清晰明确。"
+  },
+  "home.highlights.batteriesIncluded.title": {
+    "message": "开箱即用"
+  },
+  "home.highlights.batteriesIncluded.description": {
+    "message": "借助丰富的官方生态系统快速上手。"
+  },
+  "home.highlights.trustedInProduction.title": {
+    "message": "久经生产验证"
+  },
+  "home.highlights.trustedInProduction.description": {
+    "message": "超过 {downloads}，仍在持续增长。"
+  },
+  "home.highlights.trustedInProduction.downloads": {
+    "message": "{count}次下载"
+  },
+  "home.highlights.performance.title": {
+    "message": "为高性能而生"
+  },
+  "home.highlights.performance.description": {
+    "message": "高吞吐量、低延迟、极低的内存占用。"
+  },
+  "home.highlights.performance.benchmarks": {
+    "message": "经独立基准测试验证。"
+  },
   "theme.ErrorPageContent.title": {
     "message": "此页面已崩溃。",
     "description": "The title of the fallback page when the page crashed"
