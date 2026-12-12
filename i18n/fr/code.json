@@ -29,6 +29,36 @@
   "home.activity.released": {
     "message": "Publié le {date}"
   },
+  "home.highlights.typeSafety.title": {
+    "message": "Typage fort et sûr"
+  },
+  "home.highlights.typeSafety.description": {
+    "message": "Les requêtes et réponses typées rendent les contrats des gestionnaires explicites."
+  },
+  "home.highlights.batteriesIncluded.title": {
+    "message": "Prêt à l'emploi"
+  },
+  "home.highlights.batteriesIncluded.description": {
+    "message": "Démarrez rapidement grâce à un riche écosystème officiel."
+  },
+  "home.highlights.trustedInProduction.title": {
+    "message": "Éprouvé en production"
+  },
+  "home.highlights.trustedInProduction.description": {
+    "message": "Plus de {downloads}, et ce n'est pas fini."
+  },
+  "home.highlights.trustedInProduction.downloads": {
+    "message": "{count} de téléchargements"
+  },
+  "home.highlights.performance.title": {
+    "message": "Conçu pour la performance"
+  },
+  "home.highlights.performance.description": {
+    "message": "Haut débit. Faible latence. Empreinte mémoire minimale."
+  },
+  "home.highlights.performance.benchmarks": {
+    "message": "Vérifié par des benchmarks indépendants."
+  },
   "theme.ErrorPageContent.title": {
     "message": "Cette page a planté.",
     "description": "The title of the fallback page when the page crashed"

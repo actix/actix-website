@@ -29,6 +29,36 @@
   "home.activity.released": {
     "message": "{date} को जारी"
   },
+  "home.highlights.typeSafety.title": {
+    "message": "मज़बूत टाइप सुरक्षा"
+  },
+  "home.highlights.typeSafety.description": {
+    "message": "टाइप किए गए अनुरोध और उत्तर हैंडलर अनुबंधों को स्पष्ट बनाते हैं।"
+  },
+  "home.highlights.batteriesIncluded.title": {
+    "message": "सभी आवश्यक सुविधाएँ शामिल"
+  },
+  "home.highlights.batteriesIncluded.description": {
+    "message": "एक विस्तृत आधिकारिक इकोसिस्टम के साथ तेज़ी से शुरुआत करें।"
+  },
+  "home.highlights.trustedInProduction.title": {
+    "message": "प्रोडक्शन में विश्वसनीय"
+  },
+  "home.highlights.trustedInProduction.description": {
+    "message": "{downloads} से अधिक और यह संख्या लगातार बढ़ रही है।"
+  },
+  "home.highlights.trustedInProduction.downloads": {
+    "message": "{count} डाउनलोड"
+  },
+  "home.highlights.performance.title": {
+    "message": "उच्च प्रदर्शन के लिए निर्मित"
+  },
+  "home.highlights.performance.description": {
+    "message": "उच्च थ्रूपुट। कम विलंबता। बहुत कम मेमोरी आवश्यकता।"
+  },
+  "home.highlights.performance.benchmarks": {
+    "message": "स्वतंत्र बेंचमार्क द्वारा सत्यापित।"
+  },
   "theme.ErrorPageContent.title": {
     "message": "यह पृष्ठ क्रैश हो गया।",
     "description": "The title of the fallback page when the page crashed"

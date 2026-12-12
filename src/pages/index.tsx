@@ -41,39 +41,70 @@ const Home = () => {
   );
 };
 
-const highlights = [
+const activityDownloads = (value: number, locale: string) =>
+  new Intl.NumberFormat(locale === "en" ? "en-US" : locale, {
+    notation: "compact",
+    compactDisplay: "long",
+    maximumFractionDigits: 1,
+  }).format(Math.floor(value / 1_000_000) * 1_000_000);
+
+const getHighlights = (locale: string) => [
   {
     icon: faShieldAlt,
-    title: "Strong Type Safety",
-    description: <>Typed requests and responses make handler contracts explicit.</>,
+    title: <Translate id="home.highlights.typeSafety.title">Strong Type Safety</Translate>,
+    description: (
+      <Translate id="home.highlights.typeSafety.description">
+        Typed requests and responses make handler contracts explicit.
+      </Translate>
+    ),
   },
   {
     icon: faToolbox,
-    title: "Batteries Included",
-    description: <>Get started fast with an extensive first-party ecosystem.</>,
+    title: <Translate id="home.highlights.batteriesIncluded.title">Batteries Included</Translate>,
+    description: (
+      <Translate id="home.highlights.batteriesIncluded.description">
+        Get started fast with an extensive first-party ecosystem.
+      </Translate>
+    ),
   },
   {
     icon: faServer,
-    title: "Trusted in Production",
+    title: (
+      <Translate id="home.highlights.trustedInProduction.title">Trusted in Production</Translate>
+    ),
     description: (
-      <>
-        Over{" "}
-        <a href="https://crates.io/crates/actix-web" target="_blank" rel="noopener noreferrer">
-          {Math.floor(activity.downloads / 1_000_000)} million downloads
-        </a>{" "}
-        and counting.
-      </>
+      <Translate
+        id="home.highlights.trustedInProduction.description"
+        values={{
+          downloads: (
+            <a href="https://crates.io/crates/actix-web" target="_blank" rel="noopener noreferrer">
+              <Translate
+                id="home.highlights.trustedInProduction.downloads"
+                values={{ count: activityDownloads(activity.downloads, locale) }}
+              >
+                {"{count} downloads"}
+              </Translate>
+            </a>
+          ),
+        }}
+      >
+        {"Over {downloads} and counting."}
+      </Translate>
     ),
   },
   {
     icon: faTachometerAlt,
-    title: "Built for Performance",
+    title: <Translate id="home.highlights.performance.title">Built for Performance</Translate>,
     description: (
       <>
-        High throughput. Low latency. Tiny memory requirements.
+        <Translate id="home.highlights.performance.description">
+          High throughput. Low latency. Tiny memory requirements.
+        </Translate>
         <br />
         <a href={HTTP_ARENA_URL} target="_blank" rel="noopener noreferrer">
-          Verified by independent benchmarks.
+          <Translate id="home.highlights.performance.benchmarks">
+            Verified by independent benchmarks.
+          </Translate>
         </a>
       </>
     ),
@@ -326,6 +357,12 @@ const ProjectActivity = () => {
 };
 
 const Highlights = () => {
+  const {
+    i18n: { currentLocale },
+  } = useDocusaurusContext();
+
+  const highlights = getHighlights(currentLocale);
+
   return (
     <>
       <section id="highlights" className={styles.highlights}>

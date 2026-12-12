@@ -29,6 +29,36 @@
   "home.activity.released": {
     "message": "Veröffentlicht am {date}"
   },
+  "home.highlights.typeSafety.title": {
+    "message": "Starke Typsicherheit"
+  },
+  "home.highlights.typeSafety.description": {
+    "message": "Typisierte Anfragen und Antworten machen Handler-Verträge explizit."
+  },
+  "home.highlights.batteriesIncluded.title": {
+    "message": "Alles an Bord"
+  },
+  "home.highlights.batteriesIncluded.description": {
+    "message": "Starte schnell mit einem umfangreichen offiziellen Ökosystem."
+  },
+  "home.highlights.trustedInProduction.title": {
+    "message": "Bewährt in Produktion"
+  },
+  "home.highlights.trustedInProduction.description": {
+    "message": "Über {downloads} und es werden immer mehr."
+  },
+  "home.highlights.trustedInProduction.downloads": {
+    "message": "{count} Downloads"
+  },
+  "home.highlights.performance.title": {
+    "message": "Auf Leistung ausgelegt"
+  },
+  "home.highlights.performance.description": {
+    "message": "Hoher Durchsatz. Geringe Latenz. Minimaler Speicherbedarf."
+  },
+  "home.highlights.performance.benchmarks": {
+    "message": "Durch unabhängige Benchmarks bestätigt."
+  },
   "theme.ErrorPageContent.title": {
     "message": "Diese Seite ist abgestürzt.",
     "description": "The title of the fallback page when the page crashed"
