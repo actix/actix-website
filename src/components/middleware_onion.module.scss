@@ -22,10 +22,15 @@
   border-radius: var(--ifm-code-border-radius);
 }
 
-:global(html[data-theme="dark"]) .root {
+:global(html[data-theme="dark"]) .root,
+.codePanel {
   --onion-outer: #83cfb5;
   --onion-middle: #e5bc78;
   --onion-inner: #9cbfe5;
+  --onion-core: #e98ef5;
+}
+
+:global(html[data-theme="dark"]) .root {
   --onion-early: var(--ifm-color-danger-light);
 }
 
@@ -81,7 +86,6 @@
 .codePanel {
   padding: var(--ifm-pre-padding);
   border-bottom: 1px solid var(--onion-border);
-  background: var(--ifm-pre-background);
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.82rem;
   line-height: 1.7;
@@ -90,6 +94,7 @@
 
 .codeLine {
   display: flex;
+  min-width: max-content;
   align-items: center;
   gap: 0.6rem;
   padding: 0.05rem 0.4rem;
@@ -97,15 +102,15 @@
   white-space: pre;
   transition:
     background-color 160ms ease,
-    color 160ms ease;
+    opacity 160ms ease;
 }
 
 .codeLineHighlighted {
-  background: var(--onion-core-bg);
+  background: rgb(255 255 255 / 10%);
 }
 
 .codeLineDimmed {
-  color: var(--onion-muted);
+  opacity: 0.55;
 }
 
 .dot {
@@ -113,30 +118,6 @@
   height: 0.5rem;
   border-radius: 999px;
   flex-shrink: 0;
-}
-
-.dotOuter {
-  background: var(--onion-outer);
-}
-
-.dotMiddle {
-  background: var(--onion-middle);
-}
-
-.dotInner {
-  background: var(--onion-inner);
-}
-
-.dotCore {
-  background: var(--onion-core);
-}
-
-.dotNone {
-  background: transparent;
-}
-
-.comment {
-  color: var(--onion-muted);
 }
 
 .diagramBox {

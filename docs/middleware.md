@@ -21,15 +21,17 @@ Middleware is commonly used for these tasks:
 - Modify application state
 - Access external services (Redis, logging, sessions)
 
-Register middleware on an `App`, `Scope`, or `Resource` with [`wrap`][wrap]. Middleware runs in reverse order of registration: the last registered middleware runs first on incoming requests and last on outgoing responses.
+Register middleware on an `App`, `Scope`, or `Resource` with [`wrap`][wrap].
 
 > Actix Web includes built-in middleware such as `Logger`, `DefaultHeaders`, `Compress`, and `ErrorHandlers`.
 
-**Warning: If you call `wrap()` or `wrap_fn()` multiple times, the last registered middleware runs first.**
-
 ## Execution Order (The Onion Model)
 
-Each `.wrap()` call adds a new outer layer around the layers registered before it, like the skins of an onion. An incoming request moves inward from the outermost layer to the route handler, and the outgoing response moves back outward in reverse order.
+Each `.wrap()` or [`.wrap_fn()`][wrap_fn] call adds an outer layer around the middleware already registered on the **same** `App`, `Scope`, or `Resource`. The last middleware registered at each level runs first on the request and last on the response.
+
+An incoming request passes through the `App` middleware before it reaches a matching `Scope`. The response passes through the scope middleware first, then the app middleware. Requests outside the scope skip its middleware.
+
+In this example, `Logger` and `Auth` run for every request. Only the `/api/v2` scope uses [`DefaultHeaders`](#default-headers). It adds `api-version: 2` to the response if the handler has not already set the header.
 
 <MiddlewareOnion />
 
