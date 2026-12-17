@@ -36,9 +36,9 @@ const scenarios: Record<ScenarioId, Scenario> = {
   normal: {
     overview: (
       <>
-        Each <code>.wrap()</code> call adds an outer skin around everything registered before it.
-        The request travels inward through the layers (1 → 4), and the response travels back out in
-        reverse order (5 → 7). Select any numbered step to trace it.
+        For <code>GET /api/v2/users</code>, the request passes through Logger and Auth on the app,
+        then DefaultHeaders on the scope. The response goes back through DefaultHeaders, Auth, and
+        Logger. Select a numbered step to trace the request or response.
       </>
     ),
     steps: [
@@ -51,7 +51,7 @@ const scenarios: Record<ScenarioId, Scenario> = {
         label: "before next",
         title: "Step 1 · Logger (request)",
         description:
-          "The last .wrap() is the outermost skin, so Logger runs first. It records the start time and calls next.call(req).await? to pass the request inward.",
+          "Logger runs first because it was registered last on the app. It records the start time and passes the request to Auth.",
       },
       {
         n: 2,
@@ -62,7 +62,7 @@ const scenarios: Record<ScenarioId, Scenario> = {
         label: "before next",
         title: "Step 2 · Auth (request)",
         description:
-          "Auth checks the request credentials. They are valid, so it calls next.call(req).await? to pass the request inward.",
+          "Auth accepts the API key and passes the request to the app router, which selects the /api/v2 scope.",
       },
       {
         n: 3,
@@ -71,9 +71,9 @@ const scenarios: Record<ScenarioId, Scenario> = {
         x: 434,
         y: 168,
         label: "before next",
-        title: "Step 3 · Headers (request)",
+        title: "Step 3 · DefaultHeaders (request)",
         description:
-          "Headers is the innermost middleware (1st .wrap()). It runs pre-processing and calls next.call(req).await? to invoke the route handler.",
+          "DefaultHeaders runs inside the app middleware because it wraps the scope. It passes the request through unchanged.",
       },
       {
         n: 4,
@@ -84,7 +84,7 @@ const scenarios: Record<ScenarioId, Scenario> = {
         label: "",
         title: "Step 4 · Handler (core)",
         description:
-          "The route handler at the center of the onion handles GET / and builds the HTTP response.",
+          "The handler for GET /api/v2/users builds the response and returns it to the scope middleware.",
       },
       {
         n: 5,
@@ -93,9 +93,9 @@ const scenarios: Record<ScenarioId, Scenario> = {
         x: 434,
         y: 226,
         label: "after next",
-        title: "Step 5 · Headers (response)",
+        title: "Step 5 · DefaultHeaders (response)",
         description:
-          "Execution resumes right after next.call(req).await? inside Headers. It adds response headers and returns Ok(res) outward.",
+          "DefaultHeaders adds api-version: 2 if the response has no api-version header. It then returns the response to Auth.",
       },
       {
         n: 6,
@@ -135,9 +135,9 @@ const scenarios: Record<ScenarioId, Scenario> = {
   early: {
     overview: (
       <>
-        A middleware can stop request processing and return a response early without calling{" "}
-        <code>next.call(req)</code>. Inner layers (Headers and Handler) are skipped, while outer
-        layers (Logger) still run on the way out.
+        Auth returns <code>401 Unauthorized</code> before the request reaches the{" "}
+        <code>/api/v2</code> scope. Logger receives the response, but DefaultHeaders never runs, so
+        the response has no <code>api-version</code> header.
       </>
     ),
     steps: [
@@ -161,7 +161,7 @@ const scenarios: Record<ScenarioId, Scenario> = {
         label: "returns 401!",
         title: "Step 2 · Auth (early return 401)",
         description:
-          "Auth rejects the missing API key and returns a 401 Unauthorized response without calling next.call(req). Headers and Handler do not run.",
+          "The API key is missing. Auth returns 401 Unauthorized without calling next.call(req), so the request skips the scope and its handler.",
       },
       {
         n: 3,
@@ -292,26 +292,13 @@ const MiddlewareOnion = () => {
 
         <div
           className={clsx(styles.codeLine, {
-            [styles.codeLineHighlighted]: isLayerActive("inner"),
-            [styles.codeLineDimmed]: isLayerDimmed("inner"),
-          })}
-        >
-          <span className={clsx(styles.dot, styles.dotInner)} aria-hidden="true" />
-          <span>{"    .wrap(from_fn(headers))  "}</span>
-          <span className={styles.comment}>
-            {"// 1st .wrap() → innermost layer (wraps Handler)"}
-          </span>
-        </div>
-
-        <div
-          className={clsx(styles.codeLine, {
             [styles.codeLineHighlighted]: isLayerActive("middle"),
             [styles.codeLineDimmed]: isLayerDimmed("middle"),
           })}
         >
           <span className={clsx(styles.dot, styles.dotMiddle)} aria-hidden="true" />
-          <span>{"    .wrap(from_fn(auth))     "}</span>
-          <span className={styles.comment}>{"// 2nd .wrap() → middle layer (wraps Headers)"}</span>
+          <span>{"    .wrap(from_fn(auth))  "}</span>
+          <span className={styles.comment}>{"// First on App"}</span>
         </div>
 
         <div
@@ -321,8 +308,28 @@ const MiddlewareOnion = () => {
           })}
         >
           <span className={clsx(styles.dot, styles.dotOuter)} aria-hidden="true" />
-          <span>{"    .wrap(from_fn(logger))   "}</span>
-          <span className={styles.comment}>{"// 3rd .wrap() → outermost layer (runs first!)"}</span>
+          <span>{"    .wrap(from_fn(logger))"}</span>
+          <span className={styles.comment}>{"// Last on App, runs first"}</span>
+        </div>
+
+        <div className={styles.codeLine}>
+          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
+          <span>{"    .service("}</span>
+        </div>
+
+        <div className={styles.codeLine}>
+          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
+          <span>{'        web::scope("/api/v2")'}</span>
+        </div>
+
+        <div
+          className={clsx(styles.codeLine, {
+            [styles.codeLineHighlighted]: isLayerActive("inner"),
+            [styles.codeLineDimmed]: isLayerDimmed("inner"),
+          })}
+        >
+          <span className={clsx(styles.dot, styles.dotInner)} aria-hidden="true" />
+          <span>{'            .wrap(DefaultHeaders::new().add(("api-version", "2")))'}</span>
         </div>
 
         <div
@@ -332,7 +339,12 @@ const MiddlewareOnion = () => {
           })}
         >
           <span className={clsx(styles.dot, styles.dotCore)} aria-hidden="true" />
-          <span>{'    .route("/", web::get().to(handler))'}</span>
+          <span>{'            .route("/users", web::get().to(handler)),'}</span>
+        </div>
+
+        <div className={styles.codeLine}>
+          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
+          <span>{"    )"}</span>
         </div>
       </div>
 
@@ -341,7 +353,7 @@ const MiddlewareOnion = () => {
           className={styles.svg}
           viewBox="0 0 700 326"
           role="img"
-          aria-label="Concentric onion layers showing Logger wrapping Auth wrapping Headers wrapping Handler"
+          aria-label="App middleware Logger and Auth wrap the /api/v2 scope, where DefaultHeaders wraps the handler"
         >
           <defs>
             <marker
@@ -455,7 +467,7 @@ const MiddlewareOnion = () => {
               fontWeight="600"
               fill="var(--onion-muted)"
             >
-              3rd .wrap() · outermost
+              App · 2nd .wrap()
             </text>
           </g>
 
@@ -488,7 +500,7 @@ const MiddlewareOnion = () => {
               fontWeight="600"
               fill="var(--onion-middle)"
             >
-              2nd .wrap() · middle
+              App · 1st .wrap()
             </text>
           </g>
 
@@ -517,17 +529,17 @@ const MiddlewareOnion = () => {
               fontWeight="700"
               fill="var(--ifm-font-color-base)"
             >
-              Headers
+              DefaultHeaders
             </text>
             <text
-              x="526"
+              x="574"
               y="113"
               textAnchor="middle"
               fontSize="10.5"
               fontWeight="600"
               fill="var(--onion-inner)"
             >
-              1st .wrap() · innermost
+              Scope · /api/v2
             </text>
           </g>
 
@@ -566,7 +578,7 @@ const MiddlewareOnion = () => {
               fontSize="11.5"
               fill="var(--onion-core)"
             >
-              GET /
+              GET /api/v2/users
             </text>
             <text x="567" y="224" textAnchor="middle" fontSize="10.5" fill="var(--onion-muted)">
               {mode === "early" ? "not reached" : "builds response"}
