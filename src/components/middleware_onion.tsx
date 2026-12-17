@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { Highlight, themes } from "prism-react-renderer";
 import React, { useId, useState } from "react";
 import tabStyles from "./code_tabs.module.scss";
 import styles from "./middleware_onion.module.scss";
@@ -31,6 +32,19 @@ type Scenario = {
   arrows: FlowArrow[];
   skippedLayers: LayerId[];
 };
+
+const registrationLines: { code: string; layer?: LayerId }[] = [
+  { code: "App::new()" },
+  { code: "    .service(" },
+  { code: '        web::scope("/api/v2")' },
+  { code: '            .route("/users", web::get().to(handler))', layer: "core" },
+  { code: '            .wrap(DefaultHeaders::new().add(("api-version", "2"))),', layer: "inner" },
+  { code: "    )" },
+  { code: "    .wrap(from_fn(auth))    // First on App", layer: "middle" },
+  { code: "    .wrap(from_fn(logger))  // Last on App, runs first", layer: "outer" },
+];
+
+const registrationCode = registrationLines.map(({ code }) => code).join("\n");
 
 const scenarios: Record<ScenarioId, Scenario> = {
   normal: {
@@ -284,69 +298,40 @@ const MiddlewareOnion = () => {
         </div>
       </div>
 
-      <div className={styles.codePanel} aria-label="Middleware registration order">
-        <div className={styles.codeLine}>
-          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
-          <span>App::new()</span>
-        </div>
+      <Highlight code={registrationCode} language="rust" theme={themes.dracula}>
+        {({ style, tokens, getTokenProps }) => (
+          <div
+            className={styles.codePanel}
+            style={style}
+            aria-label="Middleware registration order"
+          >
+            {tokens.map((line, index) => {
+              const { layer } = registrationLines[index];
 
-        <div
-          className={clsx(styles.codeLine, {
-            [styles.codeLineHighlighted]: isLayerActive("middle"),
-            [styles.codeLineDimmed]: isLayerDimmed("middle"),
-          })}
-        >
-          <span className={clsx(styles.dot, styles.dotMiddle)} aria-hidden="true" />
-          <span>{"    .wrap(from_fn(auth))  "}</span>
-          <span className={styles.comment}>{"// First on App"}</span>
-        </div>
-
-        <div
-          className={clsx(styles.codeLine, {
-            [styles.codeLineHighlighted]: isLayerActive("outer"),
-            [styles.codeLineDimmed]: isLayerDimmed("outer"),
-          })}
-        >
-          <span className={clsx(styles.dot, styles.dotOuter)} aria-hidden="true" />
-          <span>{"    .wrap(from_fn(logger))"}</span>
-          <span className={styles.comment}>{"// Last on App, runs first"}</span>
-        </div>
-
-        <div className={styles.codeLine}>
-          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
-          <span>{"    .service("}</span>
-        </div>
-
-        <div className={styles.codeLine}>
-          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
-          <span>{'        web::scope("/api/v2")'}</span>
-        </div>
-
-        <div
-          className={clsx(styles.codeLine, {
-            [styles.codeLineHighlighted]: isLayerActive("inner"),
-            [styles.codeLineDimmed]: isLayerDimmed("inner"),
-          })}
-        >
-          <span className={clsx(styles.dot, styles.dotInner)} aria-hidden="true" />
-          <span>{'            .wrap(DefaultHeaders::new().add(("api-version", "2")))'}</span>
-        </div>
-
-        <div
-          className={clsx(styles.codeLine, {
-            [styles.codeLineHighlighted]: isLayerActive("core"),
-            [styles.codeLineDimmed]: isLayerDimmed("core"),
-          })}
-        >
-          <span className={clsx(styles.dot, styles.dotCore)} aria-hidden="true" />
-          <span>{'            .route("/users", web::get().to(handler)),'}</span>
-        </div>
-
-        <div className={styles.codeLine}>
-          <span className={clsx(styles.dot, styles.dotNone)} aria-hidden="true" />
-          <span>{"    )"}</span>
-        </div>
-      </div>
+              return (
+                <div
+                  key={index}
+                  className={clsx(styles.codeLine, {
+                    [styles.codeLineHighlighted]: layer && isLayerActive(layer),
+                    [styles.codeLineDimmed]: layer && isLayerDimmed(layer),
+                  })}
+                >
+                  <span
+                    className={styles.dot}
+                    style={{ backgroundColor: layer && `var(--onion-${layer})` }}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {line.map((token, key) => (
+                      <span key={key} {...getTokenProps({ token })} />
+                    ))}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Highlight>
 
       <div className={styles.diagramBox}>
         <svg
