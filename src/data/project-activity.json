@@ -1,8 +1,8 @@
 {
-  "stars": 25039,
-  "downloads": 96601648,
+  "stars": 25041,
+  "downloads": 96811640,
   "release": {
-    "tag": "actix-web-v4.24.0",
-    "date": "2026-12-17"
+    "tag": "actix-web-v4.24.2",
+    "date": "2026-12-18"
   }
 }
