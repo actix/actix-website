@@ -51,11 +51,15 @@ For short, ad-hoc middleware, pass a closure to `from_fn` directly:
 
 #### Returning Early and Using Extractors
 
-A `from_fn` function can also accept standard Actix Web [extractors](extractors.md) (such as `web::Data`) before `ServiceRequest` and `Next`. Avoid body-consuming extractors (such as `web::Json` or `web::Form`) in middleware if a downstream handler also reads the request body.
+If your middleware rejects a request, return early with `Ok(req.into_response(res))` for an `HttpResponse` or `Ok(req.error_response(err))` for an error. In both cases, outer middleware receives a `ServiceResponse` that it can inspect or modify.
 
-If you return an `Err(Error)` early, `Result<ServiceResponse<impl MessageBody>, Error>` works as-is. If you return a custom `HttpResponse` early or replace the response body, use [`BoxBody`][boxbody] as the response body type so all return paths share one concrete type:
+In this example, the middleware returns `401 Unauthorized` if the API key is missing or invalid. It uses [`BoxBody`][boxbody] so both the early response and the response from `next` have the same body type.
 
 <CodeBlock example="middleware" file="from_fn_early_return.rs" section="from-fn-early-return" />
+
+With `from_fn`, you can add [extractors](extractors.md) such as `web::Data` as parameters before `ServiceRequest` and `Next`. If an extractor fails, `from_fn` returns `Err` before it calls your function. If outer middleware needs to see the error response, call `req.extract().await` inside your function and return `Ok(req.error_response(err))` on failure.
+
+Avoid extractors that consume the request body, such as `web::Json` or `web::Form`, if a downstream handler also reads the body.
 
 ### Full `Transform` and `Service` Implementation
 
@@ -72,6 +76,12 @@ Both `Transform::new_transform` and `Service::call` return a future, which can r
 <CodeBlock example="middleware" file="main.rs" section="simple" />
 
 > For small, low-level inline middleware that interacts directly with the `Service` trait, [`wrap_fn`][wrap_fn] is also available. In most cases, `from_fn` is simpler because it supports `async`/`await` directly.
+
+### Error Propagation
+
+Actix Web converts errors from a handler or its extractors into HTTP responses before they reach middleware. As a result, `next.call(req).await` can return `Ok(res)` even for a 4xx or 5xx response. Check `res.status()` and modify the response directly.
+
+An inner middleware layer or custom service can return `Err(err)`. By default, propagate the error with `?`. If the error reaches the HTTP server, the server creates the response after the middleware chain finishes. To modify that response, attach a mapper with [`Error::add_response_mapper()`][add_response_mapper] and propagate the same error.
 
 ## Logging
 
@@ -139,9 +149,9 @@ In general, you create a `SessionStorage` middleware and initialize it with spec
 
 ## Error Handlers
 
-`ErrorHandlers` middleware allows us to provide custom handlers for responses.
+When the inner service returns `Ok(res)`, `ErrorHandlers` checks `res.status()` and calls the matching handler, if any. If the service returns `Err(err)`, `ErrorHandlers` propagates the error without calling a status handler.
 
-You can use the `ErrorHandlers::handler()` method to register a custom error handler for a specific status code. You can modify an existing response or create a completly new one. The error handler can return a response immediately or return a future that resolves into a response.
+Use `ErrorHandlers::handler()` to register a handler for a specific status code. The handler can modify or replace the response. It can return the response immediately or return a future that resolves to a response.
 
 <CodeBlock example="middleware" file="errorhandler.rs" section="error-handler" />
 
@@ -158,4 +168,5 @@ You can use the `ErrorHandlers::handler()` method to register a custom error han
 [servicerequest]: https://docs.rs/actix-web/4/actix_web/dev/struct.ServiceRequest.html
 [serviceresponse]: https://docs.rs/actix-web/4/actix_web/dev/struct.ServiceResponse.html
 [boxbody]: https://docs.rs/actix-web/4/actix_web/body/struct.BoxBody.html
+[add_response_mapper]: https://docs.rs/actix-web/4/actix_web/error/struct.Error.html#method.add_response_mapper
 [wrap]: https://docs.rs/actix-web/4/actix_web/struct.App.html#method.wrap

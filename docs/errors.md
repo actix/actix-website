@@ -41,6 +41,8 @@ fn index(_req: HttpRequest) -> io::Result<NamedFile> {
 
 See [the Actix Web API documentation][responseerrorimpls] for a full list of foreign implementations for `ResponseError`.
 
+For details on when middleware receives an HTTP response or an `Err`, see [Error Propagation](./middleware.md#error-propagation).
+
 ## Extractor Errors
 
 Extractors run before the request handler. If extraction fails, Actix Web returns an error response and does not call the handler. The extractor's error type determines the status and body through its `ResponseError` implementation.
