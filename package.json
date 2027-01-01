@@ -46,7 +46,7 @@
     "@docusaurus/types": "^3.10.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.4",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "raw-loader": "^4.0.2",
     "typescript": "^7.0.2"
