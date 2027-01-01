@@ -44,7 +44,7 @@
     "@docusaurus/theme-classic": "^3.10.2",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
