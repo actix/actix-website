@@ -45,7 +45,7 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.90.0",
     "raw-loader": "^4.0.2",
