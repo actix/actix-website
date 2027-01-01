@@ -322,17 +322,17 @@ dependencies = [
 
 [[package]]
 name = "actix-web-httpauth"
-version = "0.8.3"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7cc7d1a844a6e987662f0cb5a2a7571cde1def4581a8dd2b9ccb1fd326e84cac"
+checksum = "0e133b70c2b89813ed9d46d67b7dea35c3be23d74150d63842ad0fed8440f4cd"
 dependencies = [
- "actix-utils",
  "actix-web",
  "base64 0.23.1",
+ "err-report",
  "futures-core",
  "futures-util",
- "log",
  "pin-project-lite",
+ "tracing",
 ]
 
 [[package]]
@@ -1368,6 +1368,12 @@ name = "equivalent"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5443807d6dff69373d433ab9ef5378ad8df50ca6298caf15de6e52e24aaf54d5"
+
+[[package]]
+name = "err-report"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd76b65d949b99a3e171aeac4221313132ef4bc0050745e1a0ddabcb6e47aad8"
 
 [[package]]
 name = "errno"
