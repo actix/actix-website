@@ -4,7 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/examples.yml':
-        - 'actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30'
+        - 'actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
     '.github/workflows/lint.yml':
@@ -18,9 +18,9 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
 dependencies:
-    'actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30':
-        ref: 'v2.0.1'
-        commit: 'sha1-a188e68d0fd2bd36ad51dccb2b07ba6e75105f30'
+    'actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410':
+        ref: 'v2.0.2'
+        commit: 'sha1-3f76200202540b8520e0c156f4476e06c333d410'
         owner_id: 103899579
         repo_id: 482610590
         uses:
